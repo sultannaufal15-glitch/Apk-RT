@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pak RT Cerdas - Aplikasi Data Warga</title>
+  <style>
+    :root {
+      --bg-page: #f6f1fc;
+      --bg-card: #ffffff;
+      --bg-soft: #efe6fb;
+      --bg-pink-soft: #fdf2f8;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --primary-light: #a78bfa;
+      --accent: #ec4899;
+      --accent-dark: #be185d;
+      --text-main: #2b1d42;
+      --text-muted: #675682;
+      --border: #e3d6f5;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --shadow-sm: 0 2px 8px rgba(91, 33, 182, 0.06);
+      --shadow-md: 0 8px 24px rgba(91, 33, 182, 0.12);
+      --shadow-lg: 0 18px 44px rgba(43, 29, 66, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #ece0fc 0%, transparent 45%),
+        radial-gradient(circle at top right, #fce7f3 0%, transparent 42%),
+        var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Top Bar Design by Feri */
+    .top-credit-bar {
+      background: linear-gradient(90deg, #3b0764 0%, #5b21b6 50%, #9d174d 100%);
+      color: #fdf2f8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .top-credit-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .credit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .credit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f472b6;
+      box-shadow: 0 0 8px #f472b6;
+      flex-shrink: 0;
+    }
+
+    .credit-sub {
+      color: #f3e8ff;
+      font-weight: 500;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 58%, #db2777 100%);
+      color: #ffffff;
+      padding: 18px 16px 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-text h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-ver {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .brand-text p {
+      font-size: 0.84rem;
+      color: #f5e9ff;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .ketua-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 12px;
+      padding: 8px 12px;
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    .ketua-pill .label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fbcfe8;
+      font-weight: 700;
+    }
+
+    .ketua-pill .value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
+    }
+
+    .btn-add-top {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: -14px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Statistik */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .stat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bg-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.pink {
+      background: var(--bg-pink-soft);
+      color: var(--accent);
+    }
+
+    .stat-icon.green {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .stat-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 16px;
+      background: linear-gradient(90deg, #f4ecfe 0%, #fdf2f8 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    /* Pencarian */
+    .search-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #fdfbff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+      background: #ffffff;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .search-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #9333ea);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-export {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex: 1 1 240px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), #a855f7);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.24);
+    }
+
+    .result-info {
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* List Warga Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .warga-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .warga-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .warga-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .status-badge.kepala { background: #ede9fe; color: #5b21b6; }
+    .status-badge.istri { background: #fce7f3; color: #be185d; }
+    .status-badge.anak { background: #e0f2fe; color: #0369a1; }
+    .status-badge.ortu { background: #fef3c7; color: #b45309; }
+
+    .warga-income {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .warga-income .amount {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .warga-income .unit {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .warga-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: #faf7fe;
+      border: 1px solid #efe7fa;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.79rem;
+    }
+
+    .meta-item {
+      min-width: 0;
+    }
+
+    .meta-item .m-label {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .meta-item .m-val {
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .meta-item.mono .m-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+    }
+
+    .warga-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Kelompok per KK (Anti Tumpang Tindih) */
+    .kk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .kk-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .kk-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: linear-gradient(90deg, #f3ecfe 0%, #fdf2f8 100%);
+      padding: 14px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .kk-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .kk-header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kk-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kk-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kk-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .kk-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .kk-sub strong {
+      color: var(--text-main);
+    }
+
+    .kk-header-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(124, 58, 237, 0.2);
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .kk-total-val {
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .chevron {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    .chevron svg {
+      transition: transform 0.2s ease;
+    }
+
+    .kk-card.is-open .chevron svg {
+      transform: rotate(180deg);
+    }
+
+    .kk-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: #faf7fe;
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .kk-body[hidden] {
+      display: none;
+    }
+
+    .kk-member {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .kk-member-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kk-member-name {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .kk-member-income {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .kk-member-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .kk-member-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      font-size: 0.92rem;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Floating Add Button Mobile */
+    .fab-add {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #ec4899, #7c3aed);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.38);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 16, 55, 0.58);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: auto;
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #5b21b6, #9333ea 65%, #db2777);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-head p {
+      font-size: 0.76rem;
+      color: #f3e8ff;
+    }
+
+    .btn-close-modal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 18px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .info-box {
+      background: #faf7fe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .info-box strong {
+      color: var(--primary-dark);
+    }
+
+    .admin-danger-zone {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-danger-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .modal-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: #faf7fe;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #2b1d42;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 700px) {
+      .app-header {
+        padding: 22px 20px 30px;
+      }
+
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header-actions {
+        align-items: center;
+      }
+
+      .ketua-pill {
+        flex: none;
+        text-align: right;
+      }
+
+      .toolbar-actions {
+        width: auto;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+      }
+
+      .search-grid {
+        grid-template-columns: 220px minmax(0, 1fr) auto;
+        align-items: end;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid .span-2 {
+        grid-column: span 2;
+      }
+
+      .fab-add {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar paling atas: Design by Feri -->
+  <div class="top-credit-bar" role="banner">
+    <div class="top-credit-inner">
+      <div class="credit-tag">
+        <span class="credit-dot" aria-hidden="true"></span>
+        <span>Design by Feri</span>
+      </div>
+      <div class="credit-sub">Pak RT Cerdas &bull; Data Warga</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9 21v-6h6v6"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>
+            Pak RT Cerdas
+            <span class="badge-ver">v2.2</span>
+          </h1>
+          <p id="headerNamaRt">RT 001 / RW 002 Way Kekah, Terbanggi Besar &bull; Jl. Lintas Sumatra KM 75, Way Kekah, Terbanggi Besar, Lampung Tengah</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="ketua-pill">
+          <div class="label">Ketua RT</div>
+          <div class="value" id="headerKetuaRt">M Feri Setiawan</div>
+        </div>
+        <button type="button" class="btn-header" id="btnOpenAdmin" title="Pengaturan Admin">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Admin</span>
+        </button>
+        <button type="button" class="btn-header btn-add-top" id="btnOpenAddTop">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Tambah Warga</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Statistik Ringkas -->
+    <section class="stats-grid" aria-label="Statistik Warga">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Total Warga</span>
+          <span class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statTotalWarga">0</div>
+        <div class="stat-sub">Jiwa terdaftar</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Jumlah KK</span>
+          <span class="stat-icon pink">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statTotalKk">0</div>
+        <div class="stat-sub">Kartu Keluarga</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Rata-rata / Bln</span>
+          <span class="stat-icon green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="statAvgIncome">Rp 0</div>
+        <div class="stat-sub">Pendapatan warga</div>
+      </div>
+    </section>
+
+    <!-- Pencarian Cerdas -->
+    <section class="panel" aria-label="Pencarian Cerdas">
+      <div class="panel-header">
+        <div class="panel-header-top">
+          <div class="panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Pencarian Cerdas</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <form id="searchForm" class="search-grid">
+          <div class="field">
+            <label for="filterType">Cari Berdasarkan</label>
+            <select id="filterType" class="select">
+              <option value="all">Semua Data</option>
+              <option value="umur">Umur (min - max)</option>
+              <option value="pekerjaan">Pekerjaan</option>
+              <option value="nik">NIK (KTP / KK)</option>
+              <option value="pendapatan">Pendapatan (min - max)</option>
+            </select>
+          </div>
+
+          <div id="inputAllWrap" class="field">
+            <label>Keterangan</label>
+            <input type="text" class="input" value="Menampilkan seluruh data warga" disabled />
+          </div>
+
+          <div id="inputTextWrap" class="field hidden">
+            <label for="searchText" id="searchTextLabel">Kata Kunci</label>
+            <input type="text" id="searchText" class="input" placeholder="Ketik kata kunci..." />
+          </div>
+
+          <div id="inputRangeWrap" class="field hidden">
+            <label id="searchRangeLabel">Rentang Nilai</label>
+            <div class="range-row">
+              <input type="number" id="rangeMin" class="input" min="0" placeholder="Min" />
+              <input type="number" id="rangeMax" class="input" min="0" placeholder="Max" />
+            </div>
+          </div>
+
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary" style="flex:1">Cari</button>
+            <button type="button" id="btnResetSearch" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Daftar Data Warga -->
+    <section class="panel" aria-label="Daftar Data Warga">
+      <div class="panel-header">
+        <div class="panel-header-top">
+          <div class="panel-title">Daftar Data Warga</div>
+          <button type="button" class="btn btn-export btn-sm" id="btnExportExcel" title="Ekspor semua data warga ke file Excel (.xls)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export Excel (.xls)</span>
+          </button>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="tabs-bar" role="tablist">
+            <button type="button" role="tab" class="tab-btn active" id="tabAll">Semua Warga</button>
+            <button type="button" role="tab" class="tab-btn" id="tabKk">Kelompok per KK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div class="result-info">
+          <span id="resultSummary">Menampilkan 0 data warga</span>
+          <span id="exportNote" style="font-size:0.75rem;color:#675682;">Export mengunduh seluruh warga terdaftar</span>
+        </div>
+
+        <div id="viewAllContainer" class="cards-grid"></div>
+        <div id="viewKkContainer" class="kk-list hidden"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <p>Tidak ada data warga yang cocok dengan pencarian.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p id="footerInfo"><strong>Pak RT Cerdas</strong> &copy; 2026 &bull; Design by Feri &bull; RT 001 / RW 002 Way Kekah, Terbanggi Besar</p>
+    </footer>
+  </main>
+
+  <!-- FAB Mobile -->
+  <button type="button" class="fab-add" id="btnOpenAddFab">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+    Tambah Warga
+  </button>
+
+  <!-- Modal Export Excel Fallback / Lokasi Simpan -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-box" style="max-width:450px">
+      <div class="modal-head" style="background:linear-gradient(135deg,#047857,#059669 65%,#10b981)">
+        <div>
+          <h3 id="exportModalTitle">Simpan File Excel (.xls)</h3>
+          <p>Konfirmasi nama file untuk mengunduh seluruh warga</p>
+        </div>
+        <button type="button" class="btn-close-modal" data-close="exportModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="exportForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="info-box">
+              Browser Anda tidak mendukung pemilih folder langsung (<em>File System Access API</em>). File akan diunduh ke folder <strong>Download / Unduhan</strong> perangkat Anda, lalu Anda dapat memindahkannya ke lokasi lokal pilihan.
+            </div>
+            <div class="field">
+              <label for="exportFileName">Nama File (.xls)</label>
+              <input type="text" id="exportFileName" class="input" required />
+            </div>
+            <div class="info-box" id="exportCountInfo">
+              Total data: 0 warga
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close="exportModal">Batal</button>
+          <button type="submit" class="btn btn-export">Unduh Sekarang</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Warga -->
+  <div id="wargaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wargaModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="wargaModalTitle">Tambah Data Warga</h3>
+          <p>Lengkapi data sesuai KTP / Kartu Keluarga</p>
+        </div>
+        <button type="button" class="btn-close-modal" data-close="wargaModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="wargaForm">
+        <input type="hidden" id="wargaId" />
+        <div class="modal-body">
+          <div class="form-grid two-col">
+            <div class="field span-2">
+              <label for="inputNama">Nama Lengkap *</label>
+              <input type="text" id="inputNama" class="input" required placeholder="Contoh: Hendra Saputra" />
+            </div>
+            <div class="field">
+              <label for="inputNikKtp">NIK KTP *</label>
+              <input type="text" id="inputNikKtp" class="input" required inputmode="numeric" maxlength="16" placeholder="16 digit NIK" />
+            </div>
+            <div class="field">
+              <label for="inputNikKk">NIK KK *</label>
+              <input type="text" id="inputNikKk" class="input" required inputmode="numeric" maxlength="16" placeholder="16 digit NIK KK" />
+            </div>
+            <div class="field">
+              <label for="inputStatus">Status dalam Keluarga *</label>
+              <select id="inputStatus" class="select" required>
+                <option value="Kepala Keluarga">Kepala Keluarga</option>
+                <option value="Istri">Istri</option>
+                <option value="Anak">Anak</option>
+                <option value="Orang Tua">Orang Tua</option>
+                <option value="Famili Lain">Famili Lain</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inputTglLahir">Tanggal Lahir *</label>
+              <input type="date" id="inputTglLahir" class="input" required />
+            </div>
+            <div class="field">
+              <label for="inputPekerjaan">Pekerjaan *</label>
+              <input type="text" id="inputPekerjaan" class="input" required placeholder="Contoh: Petani Singkong" />
+            </div>
+            <div class="field">
+              <label for="inputPendapatan">Perkiraan Pendapatan / Bln (Rp) *</label>
+              <input type="number" id="inputPendapatan" class="input" required min="0" step="50000" placeholder="0" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close="wargaModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveWarga">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Admin -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box" style="max-width:460px">
+      <div class="modal-head">
+        <div>
+          <h3 id="adminModalTitle">Pengaturan Admin RT</h3>
+          <p>Ubah nama RT/Wilayah, Ketua RT &amp; Alamat</p>
+        </div>
+        <button type="button" class="btn-close-modal" data-close="adminModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="adminForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="adminNamaRt">Nama RT / Wilayah *</label>
+              <input type="text" id="adminNamaRt" class="input" required />
+            </div>
+            <div class="field">
+              <label for="adminKetuaRt">Nama Ketua RT *</label>
+              <input type="text" id="adminKetuaRt" class="input" required />
+            </div>
+            <div class="field">
+              <label for="adminAlamat">Alamat *</label>
+              <input type="text" id="adminAlamat" class="input" required />
+            </div>
+          </div>
+
+          <div class="admin-danger-zone">
+            <button type="button" class="btn btn-danger btn-sm" id="btnResetDefaultAdmin">
+              Reset Data Awal (11 Warga Way Kekah)
+            </button>
+            <div class="admin-danger-note">
+              Mengembalikan data warga ke 11 contoh awal Way Kekah jika Anda ingin memulai ulang.
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary" data-close="adminModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-box" style="max-width:400px">
+      <div class="modal-head" style="background:linear-gradient(135deg,#be123c,#e11d48)">
+        <div>
+          <h3 id="deleteModalTitle">Hapus Data Warga</h3>
+          <p>Tindakan ini tidak dapat dibatalkan</p>
+        </div>
+        <button type="button" class="btn-close-modal" data-close="deleteModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.92rem;color:#4c1d95">
+          Apakah Anda yakin ingin menghapus data <strong id="deleteTargetName">-</strong>?
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close="deleteModal">Batal</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDelete">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_WARGA = 'pak_rt_cerdas_warga_v22';
+      var STORAGE_ADMIN = 'pak_rt_cerdas_admin_v22';
+
+      var DEFAULT_ADMIN = {
+        namaRt: 'RT 001 / RW 002 Way Kekah, Terbanggi Besar',
+        ketuaRt: 'M Feri Setiawan',
+        alamat: 'Jl. Lintas Sumatra KM 75, Way Kekah, Terbanggi Besar, Lampung Tengah'
+      };
+
+      var DEFAULT_WARGA = [
+        { id: 'w1', nikKtp: '1802071205810001', nikKk: '1802070101100001', nama: 'M Feri Setiawan', status: 'Kepala Keluarga', tglLahir: '1981-05-12', pekerjaan: 'Ketua RT / Wiraswasta', pendapatan: 5500000 },
+        { id: 'w2', nikKtp: '1802075508840002', nikKk: '1802070101100001', nama: 'Siti Rahmawati', status: 'Istri', tglLahir: '1984-08-15', pekerjaan: 'Ibu Rumah Tangga', pendapatan: 0 },
+        { id: 'w3', nikKtp: '1802071803080003', nikKk: '1802070101100001', nama: 'Rizky Pratama Setiawan', status: 'Anak', tglLahir: '2008-03-18', pekerjaan: 'Pelajar SMA', pendapatan: 0 },
+        { id: 'w4', nikKtp: '1802070404750004', nikKk: '1802070101100002', nama: 'Slamet Widodo', status: 'Kepala Keluarga', tglLahir: '1975-04-04', pekerjaan: 'Petani Singkong', pendapatan: 3800000 },
+        { id: 'w5', nikKtp: '1802074911780005', nikKk: '1802070101100002', nama: 'Ngatini', status: 'Istri', tglLahir: '1978-11-09', pekerjaan: 'Pedagang Sayur', pendapatan: 2200000 },
+        { id: 'w6', nikKtp: '1802072206220006', nikKk: '1802070101100002', nama: 'Arka Putra Widodo', status: 'Anak', tglLahir: '2022-06-22', pekerjaan: 'Belum Bekerja (Balita)', pendapatan: 0 },
+        { id: 'w7', nikKtp: '1802071010550007', nikKk: '1802070101100002', nama: 'Mbah Kartini', status: 'Orang Tua', tglLahir: '1955-10-10', pekerjaan: 'Pensiunan', pendapatan: 1200000 },
+        { id: 'w8', nikKtp: '1802071509890008', nikKk: '1802070101100003', nama: 'Dedi Kurniawan', status: 'Kepala Keluarga', tglLahir: '1989-09-15', pekerjaan: 'Karyawan Swasta', pendapatan: 8500000 },
+        { id: 'w9', nikKtp: '1802076002920009', nikKk: '1802070101100003', nama: 'Lestari Handayani', status: 'Istri', tglLahir: '1992-02-20', pekerjaan: 'Guru Honorer', pendapatan: 2500000 },
+        { id: 'w10', nikKtp: '1802070707960010', nikKk: '1802070101100004', nama: 'Agus Santoso', status: 'Kepala Keluarga', tglLahir: '1996-07-07', pekerjaan: 'Mekanik Bengkel', pendapatan: 4200000 },
+        { id: 'w11', nikKtp: '1802074301990011', nikKk: '1802070101100004', nama: 'Nadia Putri', status: 'Istri', tglLahir: '1999-01-03', pekerjaan: 'Penjahit Rumahan', pendapatan: 1800000 }
+      ];
+
+      var state = {
+        admin: cloneObj(DEFAULT_ADMIN),
+        warga: [],
+        viewMode: 'all',
+        deleteId: null,
+        openKkMap: {}
+      };
+
+      function cloneObj(obj) {
+        try {
+          return JSON.parse(JSON.stringify(obj));
+        } catch (e) {
+          return obj;
+        }
+      }
+
+      function safeGet(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) {}
+      }
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatRupiah(num) {
+        var val = Math.round(Number(num) || 0);
+        return 'Rp ' + val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatTanggal(iso) {
+        if (!iso) return '-';
+        var parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        var m = parseInt(parts[1], 10) - 1;
+        return parts[2] + ' ' + (bulan[m] || parts[1]) + ' ' + parts[0];
+      }
+
+      function hitungUmur(iso) {
+        if (!iso) return 0;
+        var birth = new Date(iso);
+        if (isNaN(birth.getTime())) return 0;
+        var today = new Date();
+        var age = today.getFullYear() - birth.getFullYear();
+        var m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+        return age < 0 ? 0 : age;
+      }
+
+      function statusBadgeClass(status) {
+        var s = String(status || '').toLowerCase();
+        if (s.indexOf('kepala') !== -1) return 'status-badge kepala';
+        if (s.indexOf('istri') !== -1) return 'status-badge istri';
+        if (s.indexOf('anak') !== -1) return 'status-badge anak';
+        if (s.indexOf('orang tua') !== -1) return 'status-badge ortu';
+        return 'status-badge';
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.classList.remove('show');
+        }, 2800);
+      }
+
+      function loadData() {
+        var rawAdmin = safeGet(STORAGE_ADMIN);
+        if (rawAdmin) {
+          try {
+            var pa = JSON.parse(rawAdmin);
+            state.admin = {
+              namaRt: pa.namaRt || DEFAULT_ADMIN.namaRt,
+              ketuaRt: pa.ketuaRt || DEFAULT_ADMIN.ketuaRt,
+              alamat: pa.alamat !== undefined ? pa.alamat : DEFAULT_ADMIN.alamat
+            };
+          } catch (e) {
+            state.admin = cloneObj(DEFAULT_ADMIN);
+          }
+        }
+
+        var rawWarga = safeGet(STORAGE_WARGA);
+        if (rawWarga) {
+          try {
+            var pw = JSON.parse(rawWarga);
+            state.warga = Array.isArray(pw) ? pw : cloneObj(DEFAULT_WARGA);
+          } catch (e) {
+            state.warga = cloneObj(DEFAULT_WARGA);
+          }
+        } else {
+          state.warga = cloneObj(DEFAULT_WARGA);
+          safeSet(STORAGE_WARGA, JSON.stringify(state.warga));
+        }
+
+        state.warga.forEach(function (w) {
+          if (state.openKkMap[w.nikKk] === undefined) {
+            state.openKkMap[w.nikKk] = true;
+          }
+        });
+      }
+
+      function saveWarga() { safeSet(STORAGE_WARGA, JSON.stringify(state.warga)); }
+      function saveAdmin() { safeSet(STORAGE_ADMIN, JSON.stringify(state.admin)); }
+
+      function applyAdminUI() {
+        var alamatPart = state.admin.alamat ? ' \u2022 ' + state.admin.alamat : '';
+        document.getElementById('headerNamaRt').textContent = state.admin.namaRt + alamatPart;
+        document.getElementById('headerKetuaRt').textContent = state.admin.ketuaRt;
+
+        var footer = document.getElementById('footerInfo');
+        footer.textContent = '';
+        footer.appendChild(el('strong', '', 'Pak RT Cerdas'));
+        footer.appendChild(document.createTextNode(' \u00A9 2026 \u2022 Design by Feri \u2022 ' + state.admin.namaRt + alamatPart));
+      }
+
+      function updateStats() {
+        var total = state.warga.length;
+        var kkSet = {};
+        var totalIncome = 0;
+        state.warga.forEach(function (w) {
+          kkSet[w.nikKk] = true;
+          totalIncome += Number(w.pendapatan) || 0;
+        });
+        var avg = total > 0 ? Math.round(totalIncome / total) : 0;
+
+        document.getElementById('statTotalWarga').textContent = String(total);
+        document.getElementById('statTotalKk').textContent = String(Object.keys(kkSet).length);
+        document.getElementById('statAvgIncome').textContent = formatRupiah(avg);
+      }
+
+      function updateSearchInputs() {
+        var type = document.getElementById('filterType').value;
+        var allWrap = document.getElementById('inputAllWrap');
+        var textWrap = document.getElementById('inputTextWrap');
+        var rangeWrap = document.getElementById('inputRangeWrap');
+        var textLabel = document.getElementById('searchTextLabel');
+        var textInput = document.getElementById('searchText');
+        var rangeLabel = document.getElementById('searchRangeLabel');
+        var rangeMin = document.getElementById('rangeMin');
+        var rangeMax = document.getElementById('rangeMax');
+
+        allWrap.classList.add('hidden');
+        textWrap.classList.add('hidden');
+        rangeWrap.classList.add('hidden');
+
+        if (type === 'all') {
+          allWrap.classList.remove('hidden');
+        } else if (type === 'pekerjaan') {
+          textWrap.classList.remove('hidden');
+          textLabel.textContent = 'Nama Pekerjaan';
+          textInput.placeholder = 'Contoh: Petani, Guru, Pedagang...';
+        } else if (type === 'nik') {
+          textWrap.classList.remove('hidden');
+          textLabel.textContent = 'NIK KTP atau NIK KK';
+          textInput.placeholder = 'Ketik angka NIK KTP / KK...';
+        } else if (type === 'umur') {
+          rangeWrap.classList.remove('hidden');
+          rangeLabel.textContent = 'Rentang Umur (Tahun)';
+          rangeMin.placeholder = 'Min (0)';
+          rangeMax.placeholder = 'Max (100)';
+        } else if (type === 'pendapatan') {
+          rangeWrap.classList.remove('hidden');
+          rangeLabel.textContent = 'Rentang Pendapatan (Rp/bulan)';
+          rangeMin.placeholder = 'Rp Min';
+          rangeMax.placeholder = 'Rp Max';
+        }
+      }
+
+      function getFilteredWarga() {
+        var type = document.getElementById('filterType').value;
+        var q = document.getElementById('searchText').value.trim().toLowerCase();
+        var minVal = document.getElementById('rangeMin').value;
+        var maxVal = document.getElementById('rangeMax').value;
+        var hasMin = minVal !== '';
+        var hasMax = maxVal !== '';
+        var minNum = hasMin ? Number(minVal) : 0;
+        var maxNum = hasMax ? Number(maxVal) : Infinity;
+
+        if (type === 'all') return { list: state.warga.slice(), filtered: false };
+
+        var filteredList = state.warga.filter(function (w) {
+          if (type === 'pekerjaan') {
+            if (!q) return true;
+            return String(w.pekerjaan || '').toLowerCase().indexOf(q) !== -1;
+          }
+          if (type === 'nik') {
+            if (!q) return true;
+            return (
+              String(w.nikKtp || '').toLowerCase().indexOf(q) !== -1 ||
+              String(w.nikKk || '').toLowerCase().indexOf(q) !== -1
+            );
+          }
+          if (type === 'umur') {
+            var age = hitungUmur(w.tglLahir);
+            return age >= minNum && age <= maxNum;
+          }
+          if (type === 'pendapatan') {
+            var inc = Number(w.pendapatan) || 0;
+            return inc >= minNum && inc <= maxNum;
+          }
+          return true;
+        });
+
+        var isFiltered = (type === 'pekerjaan' || type === 'nik') ? q.length > 0 : (hasMin || hasMax);
+        return { list: filteredList, filtered: isFiltered };
+      }
+
+      function createMetaItem(label, val, isMono) {
+        var item = el('div', isMono ? 'meta-item mono' : 'meta-item');
+        item.appendChild(el('span', 'm-label', label));
+        item.appendChild(el('span', 'm-val', val));
+        return item;
+      }
+
+      function createActionButtons(w) {
+        var wrap = el('div', 'warga-actions');
+        var btnEdit = el('button', 'btn btn-secondary btn-sm', 'Edit');
+        btnEdit.type = 'button';
+        btnEdit.addEventListener('click', function () { openEditModal(w.id); });
+        var btnDel = el('button', 'btn btn-danger btn-sm', 'Hapus');
+        btnDel.type = 'button';
+        btnDel.addEventListener('click', function () { openDeleteModal(w.id); });
+        wrap.appendChild(btnEdit);
+        wrap.appendChild(btnDel);
+        return wrap;
+      }
+
+      function render() {
+        var res = getFilteredWarga();
+        var list = res.list;
+        var isFiltered = res.filtered;
+
+        var viewAll = document.getElementById('viewAllContainer');
+        var viewKk = document.getElementById('viewKkContainer');
+        var emptyState = document.getElementById('emptyState');
+        var summary = document.getElementById('resultSummary');
+
+        viewAll.innerHTML = '';
+        viewKk.innerHTML = '';
+
+        if (state.viewMode === 'kk') {
+          var kkMapCount = {};
+          list.forEach(function (w) { kkMapCount[w.nikKk] = true; });
+          var kkTotal = Object.keys(kkMapCount).length;
+          summary.textContent = isFiltered
+            ? 'Ditemukan ' + list.length + ' warga dalam ' + kkTotal + ' KK'
+            : 'Menampilkan ' + list.length + ' warga dalam ' + kkTotal + ' Kartu Keluarga';
+        } else {
+          summary.textContent = isFiltered
+            ? 'Ditemukan ' + list.length + ' dari ' + state.warga.length + ' data warga'
+            : 'Menampilkan seluruh ' + list.length + ' data warga';
+        }
+
+        if (list.length === 0) {
+          viewAll.classList.add('hidden');
+          viewKk.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        if (state.viewMode === 'all') {
+          viewAll.classList.remove('hidden');
+          viewKk.classList.add('hidden');
+
+          list.forEach(function (w) {
+            var card = el('article', 'warga-card');
+
+            var top = el('div', 'warga-card-top');
+            var left = el('div');
+            left.appendChild(el('div', 'warga-name', w.nama));
+            left.appendChild(el('span', statusBadgeClass(w.status), w.status));
+
+            var income = el('div', 'warga-income');
+            income.appendChild(el('div', 'amount', formatRupiah(w.pendapatan)));
+            income.appendChild(el('div', 'unit', 'per bulan'));
+
+            top.appendChild(left);
+            top.appendChild(income);
+
+            var meta = el('div', 'warga-meta');
+            meta.appendChild(createMetaItem('NIK KTP', w.nikKtp, true));
+            meta.appendChild(createMetaItem('NIK KK', w.nikKk, true));
+            meta.appendChild(createMetaItem('Tgl Lahir & Umur', formatTanggal(w.tglLahir) + ' (' + hitungUmur(w.tglLahir) + ' th)', false));
+            meta.appendChild(createMetaItem('Pekerjaan', w.pekerjaan, false));
+
+            card.appendChild(top);
+            card.appendChild(meta);
+            card.appendChild(createActionButtons(w));
+            viewAll.appendChild(card);
+          });
+        } else {
+          viewAll.classList.add('hidden');
+          viewKk.classList.remove('hidden');
+
+          var groups = {};
+          list.forEach(function (w) {
+            if (!groups[w.nikKk]) groups[w.nikKk] = [];
+            groups[w.nikKk].push(w);
+          });
+
+          Object.keys(groups).sort().forEach(function (kk) {
+            var members = groups[kk];
+            var totalInc = 0;
+            var head = members[0];
+            members.forEach(function (m) {
+              totalInc += Number(m.pendapatan) || 0;
+              if (m.status === 'Kepala Keluarga') head = m;
+            });
+
+            var isOpen = state.openKkMap[kk] !== false;
+            var kkCard = el('div', isOpen ? 'kk-card is-open' : 'kk-card');
+
+            var headerBtn = el('button', 'kk-header');
+            headerBtn.type = 'button';
+            headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            var headerTop = el('div', 'kk-header-top');
+            var hLeft = el('div', 'kk-header-left');
+            var hIcon = el('div', 'kk-icon');
+            hIcon.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg>';
+
+            var hTitle = el('div', 'kk-title-wrap');
+            hTitle.appendChild(el('div', 'kk-no', 'NIK KK: ' + kk));
+            var sub = el('div', 'kk-sub');
+            sub.appendChild(document.createTextNode('Kepala: '));
+            sub.appendChild(el('strong', '', head.nama));
+            sub.appendChild(document.createTextNode(' \u2022 ' + members.length + ' Anggota'));
+            hTitle.appendChild(sub);
+
+            hLeft.appendChild(hIcon);
+            hLeft.appendChild(hTitle);
+
+            var chev = el('span', 'chevron');
+            chev.appendChild(el('span', '', isOpen ? 'Tutup' : 'Buka'));
+            chev.insertAdjacentHTML('beforeend', '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+
+            headerTop.appendChild(hLeft);
+            headerTop.appendChild(chev);
+
+            var headerSummary = el('div', 'kk-header-summary');
+            headerSummary.appendChild(el('span', '', 'Total Pendapatan KK / Bln:'));
+            headerSummary.appendChild(el('span', 'kk-total-val', formatRupiah(totalInc)));
+
+            headerBtn.appendChild(headerTop);
+            headerBtn.appendChild(headerSummary);
+
+            var body = el('div', 'kk-body');
+            if (!isOpen) body.setAttribute('hidden', '');
+
+            headerBtn.addEventListener('click', function () {
+              var nowOpen = body.hasAttribute('hidden');
+              if (nowOpen) {
+                body.removeAttribute('hidden');
+                kkCard.classList.add('is-open');
+                headerBtn.setAttribute('aria-expanded', 'true');
+                chev.firstChild.textContent = 'Tutup';
+              } else {
+                body.setAttribute('hidden', '');
+                kkCard.classList.remove('is-open');
+                headerBtn.setAttribute('aria-expanded', 'false');
+                chev.firstChild.textContent = 'Buka';
+              }
+              state.openKkMap[kk] = nowOpen;
+            });
+
+            members.forEach(function (m) {
+              var row = el('div', 'kk-member');
+
+              var topRow = el('div', 'kk-member-top');
+              var nameWrap = el('div', 'kk-member-name');
+              nameWrap.appendChild(document.createTextNode(m.nama));
+              nameWrap.appendChild(el('span', statusBadgeClass(m.status), m.status));
+              topRow.appendChild(nameWrap);
+              topRow.appendChild(el('div', 'kk-member-income', formatRupiah(m.pendapatan)));
+
+              var metaRow = el('div', 'kk-member-meta');
+              metaRow.appendChild(el('span', '', 'NIK KTP: ' + m.nikKtp));
+              metaRow.appendChild(el('span', '', 'Umur: ' + hitungUmur(m.tglLahir) + ' th (' + formatTanggal(m.tglLahir) + ')'));
+              metaRow.appendChild(el('span', '', 'Pekerjaan: ' + m.pekerjaan));
+
+              var footRow = el('div', 'kk-member-foot');
+              footRow.appendChild(createActionButtons(m));
+
+              row.appendChild(topRow);
+              row.appendChild(metaRow);
+              row.appendChild(footRow);
+              body.appendChild(row);
+            });
+
+            kkCard.appendChild(headerBtn);
+            kkCard.appendChild(body);
+            viewKk.appendChild(kkCard);
+          });
+        }
+      }
+
+      /* =====================================================================
+         Export Excel (.xls) untuk SEMUA warga
+         1. Coba File System Access API (window.showSaveFilePicker) agar langsung
+            muncul dialog pilihan lokasi simpan lokal.
+         2. Fallback otomatis ke modal konfirmasi nama file + unduhan Blob.
+         ===================================================================== */
+      function buildExcelContent() {
+        var rowsHtml = '';
+        state.warga.forEach(function (w, idx) {
+          var umur = hitungUmur(w.tglLahir);
+          var pendapatan = Number(w.pendapatan) || 0;
+          rowsHtml += '<tr>' +
+            '<td style="text-align:center;">' + (idx + 1) + '</td>' +
+            '<td>\'' + escapeHtml(w.nikKtp) + '</td>' +
+            '<td>' + escapeHtml(w.nama) + '</td>' +
+            '<td>' + escapeHtml(w.status) + '</td>' +
+            '<td>' + escapeHtml(w.tglLahir) + '</td>' +
+            '<td style="text-align:center;">' + umur + '</td>' +
+            '<td>\'' + escapeHtml(w.nikKk) + '</td>' +
+            '<td>' + escapeHtml(w.pekerjaan) + '</td>' +
+            '<td style="text-align:right;">' + pendapatan + '</td>' +
+            '</tr>';
+        });
+
+        return '\uFEFF' +
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+          'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
+          'xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="UTF-8" /></head>' +
+          '<body>' +
+          '<table border="1" cellspacing="0" cellpadding="6">' +
+          '<tr><th colspan="9" style="background:#5b21b6;color:#ffffff;font-size:14pt;">DATA WARGA - PAK RT CERDAS</th></tr>' +
+          '<tr><td colspan="9"><strong>Design by:</strong> Feri</td></tr>' +
+          '<tr><td colspan="9"><strong>Wilayah / RT:</strong> ' + escapeHtml(state.admin.namaRt) + '</td></tr>' +
+          '<tr><td colspan="9"><strong>Ketua RT:</strong> ' + escapeHtml(state.admin.ketuaRt) + '</td></tr>' +
+          '<tr><td colspan="9"><strong>Alamat:</strong> ' + escapeHtml(state.admin.alamat) + '</td></tr>' +
+          '<tr><td colspan="9"><strong>Total Warga Diekspor:</strong> ' + state.warga.length + ' jiwa</td></tr>' +
+          '<tr></tr>' +
+          '<tr style="background:#ede9fe;font-weight:bold;">' +
+          '<th>No</th><th>NIK KTP</th><th>Nama</th><th>Status</th><th>Tanggal Lahir</th>' +
+          '<th>Umur</th><th>NIK KK</th><th>Pekerjaan</th><th>Perkiraan Pendapatan (Rp)</th>' +
+          '</tr>' + rowsHtml + '</table></body></html>';
+      }
+
+      function getDefaultExcelFilename() {
+        var todayStr = new Date().toISOString().slice(0, 10);
+        return 'Data_Warga_Pak_RT_Cerdas_' + todayStr + '.xls';
+      }
+
+      function sanitizeXlsFilename(name) {
+        var clean = String(name || '').trim().replace(/[\\/:*?"<>|]+/g, '_');
+        if (!clean) clean = getDefaultExcelFilename();
+        if (!/\.xls$/i.test(clean)) clean += '.xls';
+        return clean;
+      }
+
+      function triggerBlobDownload(content, filename) {
+        try {
+          var blob = new Blob([content], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+          showToast('File "' + filename + '" diunduh (' + state.warga.length + ' warga).');
+        } catch (e) {
+          showToast('Gagal mengunduh file Excel.');
+        }
+      }
+
+      function handleExportClick() {
+        if (!state.warga.length) {
+          showToast('Tidak ada data warga untuk diekspor.');
+          return;
+        }
+
+        var suggestedName = getDefaultExcelFilename();
+        var content = buildExcelContent();
+
+        if (typeof window.showSaveFilePicker === 'function') {
+          window.showSaveFilePicker({
+            suggestedName: suggestedName,
+            types: [{
+              description: 'Microsoft Excel (.xls)',
+              accept: { 'application/vnd.ms-excel': ['.xls'] }
+            }]
+          }).then(function (handle) {
+            return handle.createWritable().then(function (writable) {
+              return writable.write(content).then(function () {
+                return writable.close();
+              });
+            }).then(function () {
+              showToast('Berhasil disimpan ke lokasi lokal (' + state.warga.length + ' warga).');
+            });
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') {
+              showToast('Penyimpanan dibatalkan.');
+              return;
+            }
+            openExportFallbackModal(suggestedName);
+          });
+        } else {
+          openExportFallbackModal(suggestedName);
+        }
+      }
+
+      function openExportFallbackModal(suggestedName) {
+        document.getElementById('exportFileName').value = suggestedName;
+        document.getElementById('exportCountInfo').textContent = 'Total data diekspor: ' + state.warga.length + ' warga (seluruh data RT)';
+        openModal('exportModal');
+      }
+
+      // Modal Helpers
+      function openModal(id) {
+        var m = document.getElementById(id);
+        if (m) m.classList.add('show');
+      }
+
+      function closeModal(id) {
+        var m = document.getElementById(id);
+        if (m) m.classList.remove('show');
+      }
+
+      function openAddModal() {
+        document.getElementById('wargaModalTitle').textContent = 'Tambah Data Warga';
+        document.getElementById('btnSaveWarga').textContent = 'Simpan Data';
+        document.getElementById('wargaForm').reset();
+        document.getElementById('wargaId').value = '';
+        openModal('wargaModal');
+      }
+
+      function openEditModal(id) {
+        var w = state.warga.find(function (item) { return item.id === id; });
+        if (!w) return;
+        document.getElementById('wargaModalTitle').textContent = 'Edit Data Warga';
+        document.getElementById('btnSaveWarga').textContent = 'Perbarui Data';
+        document.getElementById('wargaId').value = w.id;
+        document.getElementById('inputNama').value = w.nama;
+        document.getElementById('inputNikKtp').value = w.nikKtp;
+        document.getElementById('inputNikKk').value = w.nikKk;
+        document.getElementById('inputStatus').value = w.status;
+        document.getElementById('inputTglLahir').value = w.tglLahir;
+        document.getElementById('inputPekerjaan').value = w.pekerjaan;
+        document.getElementById('inputPendapatan').value = w.pendapatan;
+        openModal('wargaModal');
+      }
+
+      function openDeleteModal(id) {
+        var w = state.warga.find(function (item) { return item.id === id; });
+        if (!w) return;
+        state.deleteId = id;
+        document.getElementById('deleteTargetName').textContent = w.nama;
+        openModal('deleteModal');
+      }
+
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        document.getElementById('tabAll').classList.toggle('active', mode === 'all');
+        document.getElementById('tabKk').classList.toggle('active', mode === 'kk');
+        render();
+      }
+
+      // Event Bindings
+      document.getElementById('filterType').addEventListener('change', updateSearchInputs);
+      document.getElementById('searchForm').addEventListener('submit', function (e) { e.preventDefault(); render(); });
+      document.getElementById('btnResetSearch').addEventListener('click', function () {
+        document.getElementById('searchForm').reset();
+        document.getElementById('filterType').value = 'all';
+        updateSearchInputs();
+        render();
+      });
+
+      document.getElementById('tabAll').addEventListener('click', function () { setViewMode('all'); });
+      document.getElementById('tabKk').addEventListener('click', function () { setViewMode('kk'); });
+      document.getElementById('btnExportExcel').addEventListener('click', handleExportClick);
+
+      document.getElementById('exportForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fname = sanitizeXlsFilename(document.getElementById('exportFileName').value);
+        closeModal('exportModal');
+        triggerBlobDownload(buildExcelContent(), fname);
+      });
+
+      document.getElementById('btnOpenAddTop').addEventListener('click', openAddModal);
+      document.getElementById('btnOpenAddFab').addEventListener('click', openAddModal);
+
+      document.getElementById('btnOpenAdmin').addEventListener('click', function () {
+        document.getElementById('adminNamaRt').value = state.admin.namaRt;
+        document.getElementById('adminKetuaRt').value = state.admin.ketuaRt;
+        document.getElementById('adminAlamat').value = state.admin.alamat;
+        openModal('adminModal');
+      });
+
+      document.getElementById('adminForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.admin = {
+          namaRt: document.getElementById('adminNamaRt').value.trim() || DEFAULT_ADMIN.namaRt,
+          ketuaRt: document.getElementById('adminKetuaRt').value.trim() || DEFAULT_ADMIN.ketuaRt,
+          alamat: document.getElementById('adminAlamat').value.trim() || DEFAULT_ADMIN.alamat
+        };
+        saveAdmin();
+        applyAdminUI();
+        closeModal('adminModal');
+        showToast('Pengaturan Admin RT disimpan.');
+      });
+
+      document.getElementById('btnResetDefaultAdmin').addEventListener('click', function () {
+        state.warga = cloneObj(DEFAULT_WARGA);
+        state.openKkMap = {};
+        state.warga.forEach(function (w) { state.openKkMap[w.nikKk] = true; });
+        saveWarga();
+        updateStats();
+        render();
+        closeModal('adminModal');
+        showToast('11 data awal Way Kekah berhasil dipulihkan.');
+      });
+
+      document.getElementById('wargaForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = document.getElementById('wargaId').value;
+        var item = {
+          id: id || ('w_' + Date.now()),
+          nama: document.getElementById('inputNama').value.trim(),
+          nikKtp: document.getElementById('inputNikKtp').value.trim(),
+          nikKk: document.getElementById('inputNikKk').value.trim(),
+          status: document.getElementById('inputStatus').value,
+          tglLahir: document.getElementById('inputTglLahir').value,
+          pekerjaan: document.getElementById('inputPekerjaan').value.trim(),
+          pendapatan: Number(document.getElementById('inputPendapatan').value) || 0
+        };
+
+        if (id) {
+          state.warga = state.warga.map(function (w) { return w.id === id ? item : w; });
+          showToast('Data warga diperbarui.');
+        } else {
+          state.warga.unshift(item);
+          state.openKkMap[item.nikKk] = true;
+          showToast('Warga baru berhasil ditambahkan.');
+        }
+
+        saveWarga();
+        updateStats();
+        render();
+        closeModal('wargaModal');
+      });
+
+      document.getElementById('btnConfirmDelete').addEventListener('click', function () {
+        if (!state.deleteId) return;
+        state.warga = state.warga.filter(function (w) { return w.id !== state.deleteId; });
+        state.deleteId = null;
+        saveWarga();
+        updateStats();
+        render();
+        closeModal('deleteModal');
+        showToast('Data warga telah dihapus.');
+      });
+
+      document.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeModal(this.getAttribute('data-close')); });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === this) this.classList.remove('show');
+        });
+      });
+
+      // Init
+      loadData();
+      applyAdminUI();
+      updateSearchInputs();
+      updateStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
